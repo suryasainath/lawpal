@@ -26,12 +26,16 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       },
     },
     build: {
-      outDir: 'dist',
+      outDir: './dist',
       sourcemap: true,
+      chunkSizeWarningLimit: 1000,
       rollupOptions: {
         output: {
           manualChunks: {
-            vendor: ['react', 'react-dom', 'react-router-dom'],
+            vendor: ['react', 'react-dom'],
+            router: ['react-router-dom'],
+            syntax: ['react-syntax-highlighter'],
+            icons: ['lucide-react'],
           },
         },
       },
